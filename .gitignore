@@ -1,0 +1,5 @@
+.kube/
+.DS_Store
+*.key
+*.pem
+*.crt

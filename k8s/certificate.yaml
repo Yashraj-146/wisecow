@@ -1,0 +1,29 @@
+# The app certificate, signed by the root CA. cert-manager renews it.
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: wisecow-ca
+spec:
+  ca:
+    secretName: wisecow-root-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wisecow-tls
+spec:
+  secretName: wisecow-tls
+  duration: 2160h # 90 days
+  renewBefore: 720h # 30 days
+  dnsNames:
+    - wisecow.localhost
+  usages:
+    - digital signature
+    - server auth
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    name: wisecow-ca
+    kind: Issuer

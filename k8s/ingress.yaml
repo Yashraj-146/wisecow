@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wisecow
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure # HTTPS only
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - wisecow.localhost
+      secretName: wisecow-tls
+  rules:
+    - host: wisecow.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wisecow
+                port:
+                  name: http

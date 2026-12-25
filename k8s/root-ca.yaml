@@ -1,0 +1,25 @@
+# The root CA only signs other certificates. The app never uses it directly.
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: selfsigned
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wisecow-root-ca
+spec:
+  isCA: true
+  commonName: Wisecow Local Root CA
+  secretName: wisecow-root-ca
+  duration: 87600h # 10 years
+  renewBefore: 8760h # rotate by hand before the last year; see README
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    name: selfsigned
+    kind: Issuer
