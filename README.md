@@ -127,11 +127,11 @@ Every client that trusts the old root must get the new one, so do this by hand a
 
 ## Reviewer access
 
-The repo is private, and the reviewer (`nyrahul`) should have read-only access. GitHub allows this only for repos owned by an organization; a free one is enough. On a personal account, collaborators always get write access.
+The repo is private and belongs to a personal account. GitHub does not offer read-only access there, so the reviewer (`nyrahul`) gets **write** access to the code. The image package has its own setting, which can be read-only.
 
-1. In the organization, set the default member permission to **No permission** and invite `nyrahul` as a member.
-2. Repo **Settings > Collaborators and teams**: give `nyrahul` **Read**.
-3. Package **Settings**: turn off inherited access and give `nyrahul` **Read**. Under **Manage Actions access**, make sure this repo still has **Write**.
+1. Repo **Settings > Collaborators**: add `nyrahul`.
+2. Package **Settings**: turn off inherited access and give `nyrahul` **Read**. Under **Manage Actions access**, make sure this repo still has **Write**.
+3. Remove the access when the review is finished.
 
 ## Cost and licenses (checked 25 December 2026)
 
